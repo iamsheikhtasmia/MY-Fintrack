@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYFinTrack — Personal Finance</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">৳</span>
+        <span class="logo-text">MYFinTrack</span>
+      </div>
+      <nav class="nav">
+        <div class="nav-item active" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-page="expenses">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h8M4 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Expenses</span>
+        </div>
+        <div class="nav-item" data-page="income">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M10 14V6M7 9l3-3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Income</span>
+        </div>
+        <div class="nav-item" data-page="yearly">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8h14M8 3v14" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Yearly</span>
+        </div>
+        <div class="nav-item" data-page="goals">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 3V1M10 19v-2M3 10H1M19 10h-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Goals</span>
+        </div>
+        <div class="nav-item" data-page="ai">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none"><path d="M10 2a1 1 0 0 1 1 1v1.07A7.003 7.003 0 0 1 17 11a7 7 0 0 1-14 0 7.003 7.003 0 0 1 6-6.93V3a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5"/><path d="M10 8v4M8 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>AI Advisor</span>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="month-badge" id="sidebar-month"></div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <div class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+          <span class="page-sub" id="page-sub"></span>
+        </div>
+        <div class="topbar-right" id="topbar-actions"></div>
+      </header>
+
+      <!-- PAGES -->
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+          <div class="metrics-row" id="dash-metrics"></div>
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">Category breakdown</span>
+              </div>
+              <div id="cat-breakdown"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">Recent transactions</span>
+              </div>
+              <div id="recent-list"></div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:16px">
+            <div class="panel-header"><span class="panel-title">Quick add expense</span></div>
+            <div class="form-row">
+              <div class="fg"><label>Description</label><input id="q-desc" placeholder="e.g. Coffee at canteen" /></div>
+              <div class="fg"><label>Category</label>
+                <select id="q-cat">
+                  <option value="food">Food & Drinks</option>
+                  <option value="transport">Transport</option>
+                  <option value="rent">Rent / House</option>
+                  <option value="education">Education</option>
+                  <option value="health">Health</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="fg"><label>Amount (৳)</label><input id="q-amt" type="number" placeholder="0" /></div>
+              <div class="fg"><label>Date</label><input id="q-date" type="date" /></div>
+              <div class="fg fg-btn"><label>&nbsp;</label><button class="btn btn-primary" onclick="quickAddExpense()">+ Add</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPENSES -->
+        <section class="page" id="page-expenses">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Add expense</span></div>
+            <div class="form-row">
+              <div class="fg"><label>Description</label><input id="e-desc" placeholder="What did you spend on?" /></div>
+              <div class="fg"><label>Category</label>
+                <select id="e-cat">
+                  <option value="food">Food & Drinks</option>
+                  <option value="transport">Transport</option>
+                  <option value="rent">Rent / House</option>
+                  <option value="education">Education</option>
+                  <option value="health">Health</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="fg"><label>Amount (৳)</label><input id="e-amt" type="number" placeholder="0" /></div>
+              <div class="fg"><label>Date</label><input id="e-date" type="date" /></div>
+              <div class="fg fg-btn"><label>&nbsp;</label><button class="btn btn-primary" onclick="addExpense()">+ Add</button></div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <div class="panel-header">
+              <span class="panel-title">This month's expenses</span>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm" onclick="downloadWeeklyPDF()">⬇ Weekly PDF</button>
+                <button class="btn btn-sm btn-danger" onclick="clearWeeklyData()">Clear this week</button>
+              </div>
+            </div>
+            <div id="expense-list"></div>
+          </div>
+        </section>
+
+        <!-- INCOME -->
+        <section class="page" id="page-income">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Add income</span></div>
+            <div class="form-row">
+              <div class="fg" style="flex:2"><label>Source (salary, freelance, etc.)</label><input id="i-src" placeholder="e.g. Monthly salary" /></div>
+              <div class="fg"><label>Amount (৳)</label><input id="i-amt" type="number" placeholder="0" /></div>
+              <div class="fg"><label>Date</label><input id="i-date" type="date" /></div>
+              <div class="fg fg-btn"><label>&nbsp;</label><button class="btn btn-primary" onclick="addIncome()">+ Add</button></div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:16px">
+            <div class="panel-header"><span class="panel-title">Income this month</span></div>
+            <div id="income-list"></div>
+          </div>
+        </section>
+
+        <!-- YEARLY -->
+        <section class="page" id="page-yearly">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">12-month overview</span><span class="panel-sub" id="yearly-year"></span></div>
+            <div class="yearly-hint">
+              <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v5M8 5v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              Click any month to view its full summary and download it as a PDF.
+            </div>
+            <div class="summary-grid" id="yearly-grid"></div>
+          </div>
+          <div class="panel" id="month-detail-panel" style="display:none;margin-top:16px">
+            <div class="panel-header">
+              <span class="panel-title" id="month-detail-title"></span>
+              <button class="btn btn-sm" onclick="downloadMonthlyPDF()">⬇ Download PDF</button>
+            </div>
+            <div id="month-detail-content"></div>
+          </div>
+        </section>
+
+        <!-- GOALS -->
+        <section class="page" id="page-goals">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Add goal / wishlist item</span></div>
+            <div class="form-row">
+              <div class="fg" style="flex:2"><label>Goal name</label><input id="g-name" placeholder="e.g. Trip to Rangamati, New camera..." /></div>
+              <div class="fg"><label>Target (৳)</label><input id="g-target" type="number" placeholder="60000" /></div>
+              <div class="fg"><label>Target date</label><input id="g-date" type="date" /></div>
+              <div class="fg fg-btn"><label>&nbsp;</label><button class="btn btn-primary" onclick="addGoal()">+ Add</button></div>
+            </div>
+          </div>
+          <div id="goals-list" style="margin-top:16px"></div>
+        </section>
+
+        <!-- AI ADVISOR -->
+        <section class="page" id="page-ai">
+          <div class="ai-panel" id="ai-box">
+            <div class="ai-header">
+              <span class="ai-pulse"></span>
+              <span class="ai-title">AI Financial Advisor</span>
+            </div>
+            <div class="ai-body" id="ai-text">Click analyze to get personalized insights based on your spending data.</div>
+          </div>
+          <div class="ai-actions">
+            <button class="btn btn-primary" onclick="getAIInsights()">✦ Analyze my finances</button>
+            <button class="btn" onclick="getAISavingsTips()">How to save more?</button>
+            <button class="btn" onclick="getAIGoalAdvice()">Goal planning advice</button>
+          </div>
+          <div class="panel" style="margin-top:16px">
+            <div class="panel-header"><span class="panel-title">Spending by category</span></div>
+            <div style="position:relative;height:260px"><canvas id="catChart"></canvas></div>
+          </div>
+        </section>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /app -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
